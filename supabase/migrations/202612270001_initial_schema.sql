@@ -56,7 +56,13 @@ returns boolean language sql stable security definer set search_path = ''
 as $$ select exists (select 1 from public.admin_users where user_id = (select auth.uid()) and is_active = true); $$;
 create or replace function public.is_owner()
 returns boolean language sql stable security definer set search_path = ''
-as $$ select exists (select 1 from public.admin_users where user_id = (select auth.uid()) and role = 'owner' and is_active = true); $$;
+as $ select exists (select 1 from public.admin_users where user_id = (select auth.uid()) and role = 'owner' and is_active = true); $;
+
+-- SECURITY DEFINER functions in an exposed schema must not inherit PUBLIC execution.
+revoke all on function public.is_active_admin() from public, anon;
+revoke all on function public.is_owner() from public, anon;
+grant execute on function public.is_active_admin() to authenticated;
+grant execute on function public.is_owner() to authenticated;
 
 alter table public.admin_users enable row level security;
 alter table public.content enable row level security;
