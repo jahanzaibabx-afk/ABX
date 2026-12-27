@@ -6,14 +6,7 @@
   --color-ink: #171916;
   --color-muted: #70736d;
   --color-line: #dedfd9;
-  --color-accent: #b7d65c;
   --font-sans: Arial, Helvetica, sans-serif;
-}
-
-@theme inline {
-  --color-paper: var(--color-paper);
-  --color-ink: var(--color-ink);
-  --font-sans: var(--font-sans);
 }
 
 * {
