@@ -1,45 +1,31 @@
 # ABX Digital Solutions
 
-**Brand:** Jahanzaib ABX | ABX Digital Solutions  
-**Tagline:** Building Digital Experiences That Drive Business Growth.
+**Jahanzaib ABX**  
+Building Digital Experiences That Drive Business Growth.
 
-A Next.js application for the ABX Digital Solutions public website and its planned private content-management system.
-
-## Project status
-
-Initial application scaffold. This repository does not yet contain verified client projects, testimonials, business contact details, legal approvals, or production CMS configuration.
-
-## Technology direction
-
-- Next.js App Router
-- React
-- Strict TypeScript
+## Stack
+- Next.js App Router, React 19, strict TypeScript
 - Tailwind CSS v4
-- Supabase (planned; integration requires approved project configuration)
+- Supabase PostgreSQL, Auth and Storage
+- Zod validation, Lucide icons, Tiptap structured rich text
+- Vitest, Testing Library and Playwright
 
-## Engineering rules
+## Local setup
+1. Install Node.js 22 LTS.
+2. Copy `.env.example` to `.env.local`.
+3. Configure Supabase URL and publishable key for authenticated CMS routes.
+4. Install dependencies with `npm install` (the lockfile is generated after install).
+5. Apply reviewed SQL migrations using the Supabase CLI.
+6. Run `npm run dev`.
 
-- Publish only information verified by the owner.
-- Do not invent clients, testimonials, team members, certifications, awards, statistics, or completed work.
-- Enforce authorization on the server and in database policies.
-- Keep business content separate from presentation components.
-- Never commit secrets or environment variable values.
-- Do not configure paid infrastructure without explicit approval.
-- Complete acceptance criteria and tests before marking a feature complete.
+## Quality checks
+Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and `npm run test:e2e`.
 
-## Local development
+## Content governance
+Only verified content may be published. Proposed services remain unpublished until approved. Never add invented client work, testimonials, team members, qualifications, statistics or awards. Project records must identify whether they are client, personal or concept work. Legal pages remain drafts until reviewed and approved.
 
-```bash
-npm install
-npm run dev
-```
+## CMS security
+Every admin page checks the Supabase identity and active administrator record on the server. Database RLS is enabled on all application tables. The first owner must be provisioned deliberately; do not expose an owner-registration endpoint. Review and apply migrations in a staging Supabase project before production.
 
-Quality checks:
-
-```bash
-npm run lint
-npm run typecheck
-npm run build
-```
-
-See `AGENTS.md` for repository conventions and the implementation roadmap.
+## Operational configuration
+Do not commit populated environment files. Set the production site URL only after the domain is selected. Enquiry email requires server-only Resend credentials. Storage bucket creation and upload policies require an explicit media policy decision.
