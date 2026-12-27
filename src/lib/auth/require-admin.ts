@@ -1,9 +1,14 @@
 import "server-only";
 
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function requireAdmin() {
+  // Admin routes depend on request cookies and Supabase session state.
+  // Prevent Next.js from prerendering protected routes during the build.
+  await connection();
+
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getClaims();
 
