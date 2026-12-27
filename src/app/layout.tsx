@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   description:
     "Jahanzaib ABX | ABX Digital Solutions. Building Digital Experiences That Drive Business Growth.",
   applicationName: "ABX Digital Solutions",
-  metadataBase: new URL("https://example.invalid"),
   openGraph: {
     type: "website",
     siteName: "ABX Digital Solutions",
