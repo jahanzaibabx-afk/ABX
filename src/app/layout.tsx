@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -31,7 +32,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Suspense
+          fallback={
+            <main role="status" aria-live="polite">
+              Loading page…
+            </main>
+          }
+        >
+          {children}
+        </Suspense>
+      </body>
     </html>
   );
 }
