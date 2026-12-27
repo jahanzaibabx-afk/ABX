@@ -1,90 +1,33 @@
-const plannedSections = [
-  {
-    number: "01",
-    title: "Services",
-    description: "A clear overview of the services confirmed for launch.",
-  },
-  {
-    number: "02",
-    title: "Selected work",
-    description: "Verified projects with accurate descriptions and context.",
-  },
-  {
-    number: "03",
-    title: "Insights",
-    description: "Useful articles and technical perspectives.",
-  },
-] as const;
+import Link from "next/link";
+import { SiteLayout } from "@/components/site/site-layout";
+
+const focusAreas = [
+  { number: "01", title: "Services", description: "Confirmed digital services, clearly scoped.", href: "/services" },
+  { number: "02", title: "Selected work", description: "Verified client, personal, or concept projects.", href: "/projects" },
+  { number: "03", title: "Insights", description: "Practical articles and technical perspectives.", href: "/insights" },
+];
 
 export default function HomePage() {
   return (
-    <main className="site-shell">
-      <header className="site-header">
-        <a className="wordmark" href="/" aria-label="ABX Digital Solutions home">
-          <span className="wordmark-mark" aria-hidden="true">
-            A
-          </span>
-          <span>
-            <strong>ABX</strong>
-            <small> DIGITAL SOLUTIONS</small>
-          </span>
-        </a>
-
-        <span className="header-note">Independent digital practice</span>
-      </header>
-
-      <section className="hero" aria-labelledby="hero-title">
-        <p className="eyebrow">
-          <span className="eyebrow-line" aria-hidden="true" />
-          JAHANZAIB ABX
-        </p>
-
-        <h1 id="hero-title">
-          Building digital
-          <br />
-          experiences that
-          <br />
-          <span>drive business growth.</span>
-        </h1>
-
-        <div className="hero-bottom">
-          <p className="hero-description">
-            ABX Digital Solutions is shaping a focused digital presence.
-            Verified services, selected work, and useful insights will be
-            published here as they are ready.
-          </p>
-          <p className="hero-index">
-            <span>01</span> / DIGITAL
-            <br />
-            <span>02</span> / EXPERIENCE
-            <br />
-            <span>03</span> / GROWTH
-          </p>
-        </div>
-      </section>
-
-      <section className="roadmap" aria-labelledby="roadmap-title">
-        <div className="section-heading">
-          <p className="eyebrow">THE PLATFORM</p>
-          <h2 id="roadmap-title">Built with clarity. Published with purpose.</h2>
-        </div>
-
-        <div className="planned-list">
-          {plannedSections.map((section) => (
-            <article className="planned-item" key={section.number}>
-              <span className="planned-number">{section.number}</span>
-              <h3>{section.title}</h3>
-              <p>{section.description}</p>
-              <span className="planned-status">IN DEVELOPMENT</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <footer className="site-footer">
-        <span>© {new Date().getFullYear()} ABX Digital Solutions</span>
-        <span>Jahanzaib ABX</span>
-      </footer>
-    </main>
+    <SiteLayout>
+      <main>
+        <section className="hero" aria-labelledby="hero-title">
+          <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /> JAHANZAIB ABX</p>
+          <h1 id="hero-title">Building digital<br />experiences that<br /><span>drive business growth.</span></h1>
+          <div className="hero-bottom">
+            <p className="hero-description">ABX Digital Solutions creates purposeful digital experiences for businesses and startups. Services and project details will be published only when verified and approved.</p>
+            <Link className="hero-cta" href="/contact">Discuss a project <span aria-hidden="true">↗</span></Link>
+          </div>
+        </section>
+        <section className="roadmap" aria-labelledby="focus-title">
+          <div className="section-heading"><p className="eyebrow">THE PRACTICE</p><h2 id="focus-title">Clear thinking. Useful digital work.</h2></div>
+          <div className="planned-list">
+            {focusAreas.map((item) => <article className="planned-item" key={item.number}>
+              <span className="planned-number">{item.number}</span><h3><Link href={item.href}>{item.title}</Link></h3><p>{item.description}</p><Link className="row-link" href={item.href} aria-label={`Explore ${item.title}`}>↗</Link>
+            </article>)}
+          </div>
+        </section>
+      </main>
+    </SiteLayout>
   );
 }
